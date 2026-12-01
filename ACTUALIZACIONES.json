@@ -355,7 +355,7 @@
     "fecha": "2026-11-19",
     "tipo": "capacidad",
     "titulo": "Panel «Ritmo de crecimiento» en la capa Zonas de crecimiento",
-    "resumen": "Junta por año, de 2020 a 2026, las tomas domésticas nuevas, los convenios y su paso a contrato por año de firma, las factibilidades y lo que ve el satélite, con una cifra única de tomas nuevas al año contrastada con el censo y una lectura de coherencia. Solo totales por año, tras Access; sin habitantes y con la cota inferior rotulada, como pidió el juez.",
+    "resumen": "Junta por año, de 2020 a 2026, las tomas domésticas nuevas, los convenios y su paso a contrato por año de firma, las factibilidades y lo que ve el satélite, con una cifra única de tomas nuevas al año contrastada con el censo y una lectura de coherencia. Solo totales por año, tras Access; sin habitantes y con la cota inferior rotulada.",
     "seccion_manual": "Funciones · Capas globales",
     "evidencia": "Dictamen del juez del 18/11/2026; decisión de Carlos del 19/11/2026"
   },
