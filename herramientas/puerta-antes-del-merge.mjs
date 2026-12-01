@@ -79,10 +79,11 @@ try {
   writeFileSync(reporte, audit.stdout ?? '')
   const r = spawnSync(process.execPath, [path.join(RAIZ, 'herramientas', 'auditar-dependencias.mjs'), reporte], { cwd: RAIZ, stdio: 'inherit' })
   resultados.auditar = r.status
-  if (r.status !== 0) alto('auditar', r.status)
 } finally {
   rmSync(tmp, { recursive: true, force: true })
 }
+// Fuera del try: process.exit no corre el finally y dejaba la carpeta temporal (observacion menor de SEGURIDAD, 01/12).
+if (resultados.auditar !== 0) alto('auditar', resultados.auditar)
 
 for (const [nombre, comando] of [
   ['auditar:sitio', 'npm audit --omit=dev --audit-level=moderate'],
