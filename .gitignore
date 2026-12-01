@@ -43,6 +43,12 @@ public/capas/LEEME-NUMERO_DE_CURVA_MARCO_V1.txt
 # nombre viejo desde 0. CAPAS VARIAS, tampoco debe llegar al repositorio.
 public/capas/NUMERO_DE_CURVA.geojson
 public/capas/LEEME-NUMERO_DE_CURVA.txt
+# Parques y areas verdes de Carlos (01/12/2026): uso interno, no reservada (SEGURIDAD,
+# 2026-12-01-capa-parques-clasificacion.md). Mientras el repositorio sea publico no
+# viaja a git; solo en la imagen precalculada, tras Access. Lo derivado de ella vive en
+# salidas/ y public/apertura/, ya ignoradas, y nunca en semanal/.
+public/capas/PARQUES.geojson
+public/capas/LEEME-PARQUES.txt
 
 # Ningun .env al repositorio, aunque solo traiga banderas.
 .env
