@@ -24,6 +24,13 @@ const CARPETA = join(RAIZ, 'dist', 'capas')
 /** Las unicas capas que pueden viajar a un sitio publico. */
 const PUBLICAS = new Set(['LIMITE.geojson', 'LIMITE_URBANO.geojson', 'CUENCA_PALOTE.geojson'])
 
+/**
+ * Capas que pueden ir al despliegue (tras Access) pero que no estan en git, porque el repositorio es
+ * publico: se conservan si estan en public/ al compilar y no se exigen, porque en un clon o en
+ * «Verificar» de GitHub no existen. Siguen en lista blanca: una capa que no este aqui ni arriba se borra.
+ */
+const OPCIONALES = new Set(['PARQUES.geojson'])
+
 if (process.env.VITE_CAPAS_INTERNAS === 'true') {
   console.log('podar-capas: build interno, se conservan todas las capas.')
   process.exit(0)
@@ -38,14 +45,14 @@ const archivos = await readdir(CARPETA)
 const quitados = []
 
 for (const archivo of archivos) {
-  if (PUBLICAS.has(archivo)) continue
+  if (PUBLICAS.has(archivo) || OPCIONALES.has(archivo)) continue
   await rm(join(CARPETA, archivo))
   quitados.push(archivo)
 }
 
-const conservados = archivos.filter((a) => PUBLICAS.has(a))
+const conservados = archivos.filter((a) => PUBLICAS.has(a) || OPCIONALES.has(a))
 
-if (conservados.length !== PUBLICAS.size) {
+if (archivos.filter((a) => PUBLICAS.has(a)).length !== PUBLICAS.size) {
   const faltan = [...PUBLICAS].filter((a) => !conservados.includes(a))
   console.error(`podar-capas: faltan capas publicas en el build: ${faltan.join(', ')}`)
   process.exit(1)

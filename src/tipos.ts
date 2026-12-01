@@ -9,6 +9,7 @@ export type IdCapa =
   | 'LIMITE'
   | 'LIMITE_URBANO'
   | 'CUENCA_PALOTE'
+  | 'PARQUES'
   | 'EMA'
   | 'SENSORES_ARROYOS'
 

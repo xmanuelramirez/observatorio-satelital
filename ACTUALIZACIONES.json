@@ -382,5 +382,13 @@
     "resumen": "Las 184 zonas candidatas de cambio entre sep-2025 y sep-2026 quedaron revisadas con Sentinel-2 de las mismas fechas: 22 son cambio confirmado y se pintan con relleno, 52 son dudosas y van solo con contorno, y 110 se descartaron y ya no se pintan. Dudosa es un cambio que Sentinel-2 a 10 m no resuelve; no se suma a ninguna cifra. La revisión la hizo una persona y no fue ciega. Las zonas siguen sin superficie en pantalla.",
     "seccion_manual": "Funciones · Capas globales",
     "evidencia": "Corte del 01/12/2026; dictamen del juez del 18/11/2026 sobre las 107 zonas (condición 1 y segunda vuelta)"
+  },
+  {
+    "fecha": "2026-12-01",
+    "tipo": "capacidad",
+    "titulo": "Capa de parques y áreas verdes en el mapa",
+    "resumen": "El mapa suma la capa de parques y áreas verdes: 1,347 polígonos de la zona urbana, con sus claves JP y PU tal como vienen. Se enciende desde las capas del mapa y se dibuja solo el contorno. Por ahora no trae cifras: el porcentaje de área verde y los rasgos de demanda de agua por parque llegarán con su revisión.",
+    "seccion_manual": "Funciones · Capas del mapa",
+    "evidencia": "Pedido de Carlos del 01/12/2026; clasificación de SEGURIDAD del 01/12/2026 (uso interno, no reservada)"
   }
 ]

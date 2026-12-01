@@ -36,6 +36,19 @@ const PUBLICAS: Capa[] = [
     visiblePorDefecto: true,
     publica: true,
   },
+  {
+    // Parques y areas verdes entregada por Carlos el 01/12/2026: uso interno, no reservada
+    // (SEGURIDAD, 01/12/2026). Viaja solo en el despliegue, tras Access: el archivo no esta en
+    // git (.gitignore) porque el repositorio es publico. En un clon nuevo falta y se reporta.
+    id: 'PARQUES',
+    etiqueta: 'Parques y áreas verdes',
+    archivo: 'capas/PARQUES.geojson',
+    color: '#5fd068',
+    tipo: 'poligono',
+    esAreaInteres: false,
+    visiblePorDefecto: false,
+    publica: true,
+  },
 ]
 
 /**
