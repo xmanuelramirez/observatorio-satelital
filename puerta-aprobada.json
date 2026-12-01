@@ -1,0 +1,13 @@
+{
+  "regla": "R10: puerta antes del merge (SEGURIDAD H-23, 01/12/2026)",
+  "fecha": "2026-12-01T20:23:52.670Z",
+  "lock_sha256": "8ce2d83d8ffe26de7ad9ba01bd25d53047578b375ab43bd21687f9c24a63730d",
+  "lock_normalizado": "sha256 del texto con CRLF convertido a LF",
+  "commit_base": "a04caa3ee8f3a414f6960392f9035141919acb65",
+  "node": "v24.16.0",
+  "pasos": {
+    "auditar": 0,
+    "auditar:sitio": 0,
+    "tsc": 0
+  }
+}

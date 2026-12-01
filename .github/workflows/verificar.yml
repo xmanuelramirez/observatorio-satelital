@@ -53,3 +53,12 @@ jobs:
       # Puerta estricta de lo que llega al sitio: sin excepciones.
       - name: Dependencias del sitio
         run: npm audit --omit=dev --audit-level=moderate
+
+      # R10 (01/12/2026): la puerta corre antes del merge, en local, y deja el
+      # sha del lock en puerta-aprobada.json. Aqui solo se comprueba que el
+      # lock que llego a main (o al PR) sea el aprobado; si no, «Resumen
+      # semanal» y `npm run desplegar` se detienen, y este flujo lo dice
+      # primero. Un PR de dependabot queda en rojo hasta que alguien corra
+      # `npm run puerta` sobre su rama.
+      - name: Lock aprobado por la puerta (R10)
+        run: node herramientas/puerta-antes-del-merge.mjs --verificar

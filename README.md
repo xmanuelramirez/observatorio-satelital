@@ -495,6 +495,17 @@ npm run desplegar
 no haya capas internas en `dist/` y `npm audit` con umbral alto. No despliega
 y no usa ninguna credencial.
 
+**Regla R10 (01/12/2026, SEGURIDAD H-23): la puerta va antes del merge.** Antes
+de que algo entre a `main` se corre `npm run puerta` (auditar con las
+excepciones de `.audit-excepciones.json`, auditar del sitio sin excepciones y
+`tsc -b --force`; el repositorio no tiene pruebas unitarias). Si todo da 0,
+escribe `puerta-aprobada.json` con el sha256 del `package-lock.json`
+normalizado a LF, y ese marcador se commitea junto con el lock. El flujo
+«Resumen semanal» (su push a `main` cuenta como despliegue), «Verificar» y
+`npm run desplegar` lo comparan sin red y se detienen si el lock no es el
+aprobado. Un PR de dependabot queda en rojo hasta que alguien corra la puerta
+sobre su rama.
+
 **El push a `main` no publica.** Verificado el 25 de septiembre de 2026
 comparando `wrangler deployments list` contra el historial de git: dos pushes
 (`78977d5` y `a1c82d4`) no tienen ningun despliegue detras, y los cuatro

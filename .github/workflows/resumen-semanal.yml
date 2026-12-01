@@ -42,6 +42,13 @@ jobs:
           node-version: '22'
           cache: npm
 
+      # R10 (SEGURIDAD H-23, 01/12/2026): este push a main cuenta como
+      # despliegue. Si el package-lock no es el que paso la puerta
+      # (`npm run puerta`, marcador puerta-aprobada.json), no se instala,
+      # no se calcula y no se sube nada. Sin red: solo compara el sha.
+      - name: Lock aprobado por la puerta
+        run: node herramientas/puerta-antes-del-merge.mjs --verificar
+
       - run: npm ci
 
       - name: Calcular obra nueva

@@ -9,13 +9,14 @@
     "tipos": "tsc -b --force",
     "lint": "oxlint",
     "preview": "vite preview",
-    "desplegar": "npm run apertura && npm run historia && npm run build && wrangler deploy",
+    "desplegar": "node herramientas/puerta-antes-del-merge.mjs --verificar && npm run apertura && npm run historia && npm run build && wrangler deploy",
     "local": "npm run build && wrangler dev --port 8787",
     "precalcular": "tsx herramientas/precalcular-productos.ts",
     "semanal": "tsx herramientas/resumen-semanal.ts",
     "medir": "tsx herramientas/medir-poligonos.ts",
     "apertura": "tsx herramientas/apertura.ts",
-    "historia": "tsx herramientas/historia.ts"
+    "historia": "tsx herramientas/historia.ts",
+    "puerta": "node herramientas/puerta-antes-del-merge.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -46,6 +47,7 @@
     "wrangler": "^4.146.0"
   },
   "overrides": {
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "ws": "8.23.0"
   }
 }
