@@ -28,6 +28,10 @@ const PUBLICAS = new Set(['LIMITE.geojson', 'LIMITE_URBANO.geojson', 'CUENCA_PAL
  * Capas que pueden ir al despliegue (tras Access) pero que no estan en git, porque el repositorio es
  * publico: se conservan si estan en public/ al compilar y no se exigen, porque en un clon o en
  * «Verificar» de GitHub no existen. Siguen en lista blanca: una capa que no este aqui ni arriba se borra.
+ *
+ * PARQUES es de uso interno (SEGURIDAD, 01/12/2026). Hoy pasa porque todo el sitio va tras Access. Antes de
+ * cualquier despliegue sin Access, PARQUES sale de OPCIONALES y su entrada en src/datos/capas.ts deja de ser
+ * publica: true.
  */
 const OPCIONALES = new Set(['PARQUES.geojson'])
 
