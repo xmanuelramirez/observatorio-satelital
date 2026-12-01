@@ -39,6 +39,21 @@ RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "salidas" / "espacio-verde"
 GPKG = SALIDA / "espacio-verde.gpkg"
 SEMILLA = 20261109
+
+
+# X6 (C-X7a del juez, 01/12/2026): los rasters de Sentinel-2 se guardan con la etiqueta solo_epsg=32614 y solo se reusan si
+# la traen. Asi el codigo se niega a leer los armados antes de la regla (ndvi-2026-10-20.tif, bandas-2026-*.tif) o
+# cualquier copia de prueba sin la etiqueta.
+MARCA_X6 = {"solo_epsg": "32614", "regla": "X6: solo el mosaico T14QKJ, sin la zona UTM 13"}
+
+
+def cache_x6(ruta: Path) -> bool:
+    if not ruta.exists():
+        return False
+    with rasterio.open(ruta) as r:
+        if r.tags().get("solo_epsg") != MARCA_X6["solo_epsg"]:
+            raise SystemExit(f"X6: {ruta.name} no trae la marca solo_epsg=32614; no se reutiliza. Muevelo y regenera.")
+    return True
 VARIABLES = [
     "ndvi_oct", "ndvi_oct_sd", "verde_oct", "arbol_oct", "ndvi_may", "verde_may", "delta_ndvi", "ndbi_oct",
     "ha_log", "ancho_m", "alargamiento", "compacidad", "nodos_borde", "pob_300m", "en_urbano",
@@ -47,12 +62,11 @@ VARIABLES = [
 
 def bandas_escena(dia: str, nombres: list[str], limites) -> tuple[dict[str, np.ndarray], object]:
     """Reflectancia de una fecha sobre la rejilla de 10 m del municipio, con la mascara SCL."""
-    # Sufijo -z14: los rasters anteriores (sin sufijo) se armaron con la zona 13 y no se reutilizan (X6).
-    ruta = SALIDA / f"bandas-{dia}-z14.tif"
+    ruta = SALIDA / f"bandas-{dia}-solo-T14QKJ.tif"
     xmin, ymin, xmax, ymax = limites
     ancho, alto = int((xmax - xmin) / 10), int((ymax - ymin) / 10)
     transform = from_origin(xmin, ymax, 10, 10)
-    if ruta.exists():
+    if cache_x6(ruta):
         with rasterio.open(ruta) as r:
             return {n: r.read(i + 1) for i, n in enumerate(nombres)}, r.transform
     cuerpo = {"collections": ["sentinel-2-c1-l2a"], "datetime": f"{dia}T00:00:00Z/{dia}T23:59:59Z",
@@ -84,6 +98,7 @@ def bandas_escena(dia: str, nombres: list[str], limites) -> tuple[dict[str, np.n
                        transform=transform, compress="deflate", nodata=np.nan) as dst:
         for i, n in enumerate(nombres):
             dst.write(salida[n], i + 1)
+        dst.update_tags(**MARCA_X6)
     return salida, transform
 
 

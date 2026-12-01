@@ -58,6 +58,21 @@ ESCENA_DIA = "2026-10-20"
 NDVI_SIN_VEGETACION = 0.20
 NDVI_ESCASA = 0.30
 NDVI_CANDIDATA = 0.40
+
+
+# X6 (C-X7a del juez, 01/12/2026): los rasters de Sentinel-2 se guardan con la etiqueta solo_epsg=32614 y solo se reusan si
+# la traen. Asi el codigo se niega a leer los armados antes de la regla (ndvi-2026-10-20.tif, bandas-2026-*.tif) o
+# cualquier copia de prueba sin la etiqueta.
+MARCA_X6 = {"solo_epsg": "32614", "regla": "X6: solo el mosaico T14QKJ, sin la zona UTM 13"}
+
+
+def cache_x6(ruta: Path) -> bool:
+    if not ruta.exists():
+        return False
+    with rasterio.open(ruta) as r:
+        if r.tags().get("solo_epsg") != MARCA_X6["solo_epsg"]:
+            raise SystemExit(f"X6: {ruta.name} no trae la marca solo_epsg=32614; no se reutiliza. Muevelo y regenera.")
+    return True
 HA_CANDIDATA = 1.0
 ACCESO_M = 20.0
 ACCESO_MAXIMO_M = 150.0
@@ -207,9 +222,8 @@ def fundir(gdf: gpd.GeoDataFrame, clases: set[str]) -> gpd.GeoDataFrame:
 
 
 def ndvi_escena(limites: tuple[float, float, float, float]) -> tuple[np.ndarray, rasterio.Affine]:
-    # Sufijo -z14: el raster anterior (sin sufijo) se armo con la zona 13 y no se reutiliza (X6).
-    ruta = SALIDA / f"ndvi-{ESCENA_DIA}-z14.tif"
-    if ruta.exists():
+    ruta = SALIDA / f"ndvi-{ESCENA_DIA}-solo-T14QKJ.tif"
+    if cache_x6(ruta):
         with rasterio.open(ruta) as r:
             return r.read(1), r.transform
     xmin, ymin, xmax, ymax = limites
@@ -250,6 +264,7 @@ def ndvi_escena(limites: tuple[float, float, float, float]) -> tuple[np.ndarray,
     with rasterio.open(ruta, "w", driver="GTiff", width=ancho, height=alto, count=1, dtype="float32", crs=CRS,
                        transform=transform, compress="deflate", nodata=np.nan) as dst:
         dst.write(ndvi, 1)
+        dst.update_tags(**MARCA_X6)
     return ndvi, transform
 
 
