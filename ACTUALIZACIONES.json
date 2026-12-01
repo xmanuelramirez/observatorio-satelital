@@ -390,5 +390,13 @@
     "resumen": "El mapa suma la capa de parques y áreas verdes: 1,347 polígonos de la zona urbana, con sus claves JP y PU tal como vienen. Se enciende desde las capas del mapa y se dibuja solo el contorno. Por ahora no trae cifras: el porcentaje de área verde y los rasgos de demanda de agua por parque llegarán con su revisión.",
     "seccion_manual": "Funciones · Capas del mapa",
     "evidencia": "Pedido de Carlos del 01/12/2026; clasificación de SEGURIDAD del 01/12/2026 (uso interno, no reservada)"
+  },
+  {
+    "fecha": "2026-12-01",
+    "tipo": "correccion",
+    "titulo": "Distancia a espacio verde: imágenes de satélite corregidas; el rango no cambia",
+    "resumen": "Las imágenes de satélite de la capa se armaban con la escena de la zona UTM vecina, remuestreada. Ahora se usa la escena de la propia zona, sin remuestrear. El rango de acceso, de 9 a 17 %, no cambia. Cambian algunos espacios del escenario del modelo y, con ellos, las zonas prioritarias que marca el mapa. La nota de método de la capa lo indica.",
+    "seccion_manual": "Funciones · Capas globales",
+    "evidencia": "Revisión técnica independiente y revisión de seguridad, 01/12/2026"
   }
 ]
