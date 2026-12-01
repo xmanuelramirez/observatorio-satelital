@@ -47,7 +47,8 @@ VARIABLES = [
 
 def bandas_escena(dia: str, nombres: list[str], limites) -> tuple[dict[str, np.ndarray], object]:
     """Reflectancia de una fecha sobre la rejilla de 10 m del municipio, con la mascara SCL."""
-    ruta = SALIDA / f"bandas-{dia}.tif"
+    # Sufijo -z14: los rasters anteriores (sin sufijo) se armaron con la zona 13 y no se reutilizan (X6).
+    ruta = SALIDA / f"bandas-{dia}-z14.tif"
     xmin, ymin, xmax, ymax = limites
     ancho, alto = int((xmax - xmin) / 10), int((ymax - ymin) / 10)
     transform = from_origin(xmin, ymax, 10, 10)
@@ -57,6 +58,12 @@ def bandas_escena(dia: str, nombres: list[str], limites) -> tuple[dict[str, np.n
     cuerpo = {"collections": ["sentinel-2-c1-l2a"], "datetime": f"{dia}T00:00:00Z/{dia}T23:59:59Z",
               "bbox": list(gpd.GeoSeries([box(*limites)], crs=32614).to_crs(4326).total_bounds), "limit": 10}
     items = requests.post("https://earth-search.aws.element84.com/v1/search", json=cuerpo, timeout=60).json()["features"]
+    # X6 (dictamen del juez del 01/12/2026): en Leon cada fecha trae T13QHD (zona 13) y T14QKJ (zona 14) del mismo paso y
+    # el catalogo da primero T13QHD. Con «gana la primera escena valida», ganaba la zona 13 remuestreada a esta malla. Solo
+    # el mosaico de la zona de la malla.
+    items = [it for it in items if it["properties"].get("proj:epsg") == 32614]
+    if not items:
+        raise SystemExit("X6: ninguna escena en EPSG:32614 para esa fecha; no se mezcla con otra zona UTM")
     salida = {n: np.full((alto, ancho), np.nan, np.float32) for n in nombres}
     for it in items:
         capas = {}

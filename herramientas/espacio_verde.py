@@ -207,7 +207,8 @@ def fundir(gdf: gpd.GeoDataFrame, clases: set[str]) -> gpd.GeoDataFrame:
 
 
 def ndvi_escena(limites: tuple[float, float, float, float]) -> tuple[np.ndarray, rasterio.Affine]:
-    ruta = SALIDA / f"ndvi-{ESCENA_DIA}.tif"
+    # Sufijo -z14: el raster anterior (sin sufijo) se armo con la zona 13 y no se reutiliza (X6).
+    ruta = SALIDA / f"ndvi-{ESCENA_DIA}-z14.tif"
     if ruta.exists():
         with rasterio.open(ruta) as r:
             return r.read(1), r.transform
@@ -221,6 +222,12 @@ def ndvi_escena(limites: tuple[float, float, float, float]) -> tuple[np.ndarray,
         "limit": 10,
     }
     items = requests.post("https://earth-search.aws.element84.com/v1/search", json=cuerpo, timeout=60).json()["features"]
+    # X6 (dictamen del juez del 01/12/2026): en Leon cada fecha trae T13QHD (zona 13) y T14QKJ (zona 14) del mismo paso y
+    # el catalogo da primero T13QHD. Con «gana la primera escena valida», ganaba la zona 13 remuestreada a esta malla. Solo
+    # el mosaico de la zona de la malla.
+    items = [it for it in items if it["properties"].get("proj:epsg") == 32614]
+    if not items:
+        raise SystemExit("X6: ninguna escena en EPSG:32614 para esa fecha; no se mezcla con otra zona UTM")
     rojo = np.full((alto, ancho), np.nan, np.float32)
     nir = np.full((alto, ancho), np.nan, np.float32)
     for it in items:
