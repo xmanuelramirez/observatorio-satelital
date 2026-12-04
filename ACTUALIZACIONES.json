@@ -398,5 +398,13 @@
     "resumen": "Las imágenes de satélite de la capa se armaban con la escena de la zona UTM vecina, remuestreada. Ahora se usa la escena de la propia zona, sin remuestrear. El rango de acceso, de 9 a 17 %, no cambia. Cambian algunos espacios del escenario del modelo y, con ellos, las zonas prioritarias que marca el mapa. La nota de método de la capa lo indica.",
     "seccion_manual": "Funciones · Capas globales",
     "evidencia": "Revisión técnica independiente y revisión de seguridad, 01/12/2026"
+  },
+  {
+    "fecha": "2026-12-04",
+    "tipo": "mejora",
+    "titulo": "El logo de SAPAL, del mismo tamaño que en las demás plataformas",
+    "resumen": "El logo del encabezado mide ahora lo mismo que en las demás plataformas: 34 px de alto en computadora y 26 en celular. El nombre de la plataforma va a su lado, en un tono más suave. Al pulsar el logo o el nombre se regresa a la vista inicial.",
+    "seccion_manual": "Identidad",
+    "evidencia": "cc0296b; norma «Logo en el encabezado» de PANTALLA-DE-CARGA.md (Carlos, 04/12/2026)"
   }
 ]
