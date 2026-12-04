@@ -105,14 +105,14 @@ export default function PanelSecciones({
 }: Props) {
   return (
     <nav id="panel-secciones" aria-label="Secciones">
-      <div className="marca">
+      <a className="marca" href={import.meta.env.BASE_URL} aria-label="Observatorio satelital, inicio">
         <img src={`${import.meta.env.BASE_URL}logo-sapal-blanco.png`} alt="SAPAL" />
         <h1>
           Observatorio
           <br />
           satelital
         </h1>
-      </div>
+      </a>
 
       <div className="areas" role="radiogroup" aria-label="Área">
         {CAPAS_AREA.map((capa) => (
