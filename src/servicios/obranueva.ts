@@ -104,6 +104,12 @@ export interface ParametrosObra {
   ndviAntes: Float32Array
   ndviDespues: Float32Array
   mndwiDespues: Float32Array | null
+  /**
+   * MNDWI de la fecha base. Solo lo pasa el par anual de «Zonas de crecimiento» (condicion 27 del dictamen del juez del
+   * 13/12/2026): una celda con agua en cualquiera de las dos fechas no se marca. El modo Obra nueva no lo pasa y sigue
+   * mirando solo la fecha de despues.
+   */
+  mndwiAntes?: Float32Array | null
   rejilla: Rejilla
   hectareasPorCelda: number
   /** Cuanto tiene que subir el NDBI para contar. */
@@ -123,6 +129,7 @@ export function detectarObraNueva(parametros: ParametrosObra): ResultadoObra {
     ndviAntes,
     ndviDespues,
     mndwiDespues,
+    mndwiAntes = null,
     rejilla,
     hectareasPorCelda,
     umbralNdbi,
@@ -151,8 +158,9 @@ export function detectarObraNueva(parametros: ParametrosObra): ResultadoObra {
     const subeConstruido = nbD - nbA >= umbralNdbi
     const quedaSinVegetacion = nvD <= ndviMaximoDespues
     const noEsAgua = mndwiDespues === null || !(mndwiDespues[i] >= 0)
+    const sinAguaAntes = mndwiAntes === null || !(mndwiAntes[i] >= 0)
 
-    if (subeConstruido && quedaSinVegetacion && noEsAgua) {
+    if (subeConstruido && quedaSinVegetacion && noEsAgua && sinAguaAntes) {
       if (nvA <= ndviMaximoBase) {
         marcada[i] = 1
         celdasCrudas++

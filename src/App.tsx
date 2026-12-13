@@ -139,6 +139,20 @@ interface DatosArea {
   serie: ResultadoSerie | null
 }
 
+/**
+ * Las zonas del par anual de «Zonas de crecimiento» (`apertura/crecimiento/capa.json`, grupo «reciente»). En la linea de
+ * tiempo en Color se encienden solas desde el mes de la fecha de despues del par: sin boton, porque es automatico.
+ * Sin hectareas ni contador (dictamen del juez del 13/12/2026, condicion 29).
+ */
+interface CapaCrecimiento {
+  limites: [[number, number], [number, number]]
+  grupos?: { id: string; imagen?: string; leyenda: EntradaLeyenda[] }[]
+  notas?: string[]
+}
+
+/** Fecha de despues del par anual vigente (20/09/2025 contra 22/09/2026). */
+const PAR_ANUAL_DESPUES = '2026-09-22'
+
 /** Lo que deja `npm run historia`: una imagen limpia por mes, Color y NDVI, con una sola escala. */
 interface Historia {
   limites: [[number, number], [number, number]]
@@ -219,6 +233,7 @@ export default function App() {
   /** La fecha marcada, al instante; la imagen la sigue en cuanto llega. */
   const [diaMarcado, setDiaMarcado] = useState<string | null>(null)
   const [historia, setHistoria] = useState<Historia | null>(null)
+  const [capaCrecimiento, setCapaCrecimiento] = useState<CapaCrecimiento | null>(null)
   const [reproduciendo, setReproduciendo] = useState(false)
   const pedidoFecha = useRef(0)
   const diaPendiente = useRef<string | null>(null)
@@ -327,6 +342,10 @@ export default function App() {
       .then((respuesta) => (respuesta.ok ? (respuesta.json() as Promise<Historia>) : null))
       .catch(() => null)
       .then(setHistoria)
+    fetch(`${import.meta.env.BASE_URL}apertura/crecimiento/capa.json`)
+      .then((respuesta) => (respuesta.ok ? (respuesta.json() as Promise<CapaCrecimiento>) : null))
+      .catch(() => null)
+      .then(setCapaCrecimiento)
   }, [])
 
   /**
@@ -1019,6 +1038,28 @@ export default function App() {
     return null
   }, [desplazamiento, productoVista, analisis, registro, area, clave])
 
+  // Zonas del par anual sobre la linea de tiempo en Color, desde el mes de la fecha de despues del par.
+  const grupoReciente = capaCrecimiento?.grupos?.find((g) => g.id === 'reciente' && g.imagen)
+  const verZonasPar =
+    lineaLarga && modo === 'color' && !!grupoReciente && !!capaCrecimiento && !!diaImagen && diaImagen.slice(0, 7) >= PAR_ANUAL_DESPUES.slice(0, 7)
+  const zonasPar: FuenteRaster =
+    verZonasPar && grupoReciente && capaCrecimiento
+      ? { tipo: 'imagen', url: `${baseApertura}/crecimiento/${grupoReciente.imagen}`, limites: capaCrecimiento.limites, clave: 'crecimiento:reciente' }
+      : null
+  // Sin contador (condicion 29): la leyenda y la nota van sin el numero de zonas.
+  const leyendaZonasPar = (grupoReciente?.leyenda ?? []).map((e) => ({ ...e, etiqueta: e.etiqueta.replace(/\(\d+, /, '(') }))
+  const notaCapa = verZonasPar ? (capaCrecimiento?.notas ?? []).find((n) => n.startsWith('Cambio reciente:')) : undefined
+  // El rotulo del juez va completo (dictamen del 30/10/2026, segunda adenda); lo demas, en renglones cortos (N-32).
+  const notasZonasPar = notaCapa
+    ? [
+        notaCapa.split(' Sin celdas con agua')[0].split(' Revisión a ojo')[0],
+        'Sin celdas con agua (MNDWI de 0 o más) en ninguna de las dos fechas.',
+        'Relleno: cambio confirmado en una revisión a ojo con Sentinel-2.',
+        'Contorno: dudosa, un cambio que Sentinel-2 a 10 m no resuelve.',
+        'Se muestran solo como mapa, sin superficie.',
+      ]
+    : []
+
   // La misma serie al cambiar de fecha, otra al cambiar de area o de modulo: solo ahi hay barrido.
   const fuente: FuenteRaster =
     lineaLarga && modo === 'indice' && diaImagen && historia
@@ -1030,7 +1071,7 @@ export default function App() {
           serie: `ndvi:${area}`,
         }
       : lineaLarga && modo === 'color'
-        ? null
+        ? zonasPar
         : fuenteModo
 
   const errorRaster = errorAnalisis ?? estadoRaster.error
@@ -1098,7 +1139,9 @@ export default function App() {
           return { color: colorDeIndice(valor, historia.escala.p2, historia.escala.p98), etiqueta: valor.toFixed(2) }
         })
       : lineaLarga
-        ? []
+        ? verZonasPar
+          ? leyendaZonasPar
+          : []
         : null
 
   const leyendaEnMapa: EntradaLeyenda[] =
@@ -1118,6 +1161,7 @@ export default function App() {
           ...(fechaVista?.fuente === COLECCION_ANTERIOR ? [NOTA_PROCESADO_ANTERIOR] : []),
           `Toda la línea de tiempo lleva la misma escala, para que un cambio de color sea de la imagen y no del estiramiento. Se muestra una imagen limpia por mes; un mes sin imagen no tuvo ninguna con 10 % de nubes o menos.`,
           NOTA_CRITERIO,
+          ...notasZonasPar,
         ]
       : (registro?.notas ?? []))
 

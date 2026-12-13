@@ -70,6 +70,8 @@ async function main() {
     ndviAntes: calcularIndice(antes, porId('ndvi')).valores,
     ndviDespues: calcularIndice(despues, porId('ndvi')).valores,
     mndwiDespues: calcularIndice(despues, porId('mndwi')).valores,
+    // Condicion 27 del dictamen del juez del 13/12/2026: agua en cualquiera de las dos fechas, fuera.
+    mndwiAntes: calcularIndice(antes, porId('mndwi')).valores,
     rejilla,
     hectareasPorCelda: haPixel,
     umbralNdbi: UMBRAL_NDBI,
