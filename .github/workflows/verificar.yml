@@ -35,6 +35,12 @@ jobs:
       - name: Build publico
         run: npm run build
 
+      # G3 del juez (14/12/2026): la linea de tiempo en Color no muestra numero de zonas,
+      # hectareas ni kappa. Aqui no esta el capa.json real (no va en git) y corren solo los
+      # formatos; en `npm run desplegar` corre con --exigir-capa sobre el que se publica.
+      - name: Zonas sin cifras en la linea de tiempo
+        run: npm run zonas-sin-cifras -- dist
+
       - name: Sin capas internas en el build
         run: |
           if grep -rlE "EMA\.geojson|SENSORES_ARROYOS" dist; then

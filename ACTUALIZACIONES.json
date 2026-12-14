@@ -410,9 +410,17 @@
   {
     "fecha": "2026-12-19",
     "tipo": "capacidad",
-    "titulo": "Zonas candidatas de cambio sobre la línea de tiempo en Color",
-    "resumen": "En la vista Color, la línea de tiempo mensual dibuja las zonas candidatas de cambio entre septiembre de 2025 y septiembre de 2026, desde el mes de septiembre de 2026 en adelante. El cambio confirmado va con relleno y la dudosa solo con contorno, como en la capa de zonas de crecimiento, y las dos llevan un borde negro fino para leerse sobre techos claros. Un plegable cerrado al abrir, «Qué son las zonas», explica cómo se obtuvieron. Van sin superficie ni conteo, y en esa vista ya no se ofrecen descargas CSV ni JSON.",
+    "titulo": "Zonas candidatas del par 2025-2026 sobre la línea de tiempo en Color",
+    "resumen": "En la vista Color, la línea de tiempo mensual dibuja las zonas candidatas de cambio del par 2025-2026 (septiembre de 2025 contra septiembre de 2026), desde el mes de septiembre de 2026 en adelante. Es solo ese par, no una serie año por año. El cambio confirmado va con relleno y la dudosa solo con contorno, como en la capa de zonas de crecimiento, y las dos llevan un borde negro fino para leerse sobre techos claros. Un plegable cerrado al abrir, «Qué son las zonas», explica cómo se obtuvieron. Van sin superficie ni conteo, y en esa vista ya no se ofrecen descargas CSV ni JSON.",
     "seccion_manual": "Funciones · Color",
-    "evidencia": "e045da6; dictamen del juez del 13/12/2026 (condiciones 27 y 29); visto R10 de SEGURIDAD del 14/12/2026 sobre el patch 291f0f93"
+    "evidencia": "e045da6 y la prueba G3 de la puerta; dictámenes del juez del 13/12/2026 (condiciones 27 y 29) y del 14/12/2026 (G1 a G5); visto R10 de SEGURIDAD del 14/12/2026"
+  },
+  {
+    "fecha": "2026-12-19",
+    "tipo": "datos",
+    "titulo": "Zonas de crecimiento: fuera las zonas con agua en las dos fechas",
+    "resumen": "El cambio reciente ya no toma celdas con agua en ninguna de las dos fechas del par 2025-2026. Salen 4 zonas: dos que la revisión había descartado y dos dudosas. Quedan 180 zonas revisadas: 22 confirmadas, sin cambio, 50 dudosas en lugar de 52 y 108 descartadas en lugar de 110. El acuerdo de la muestra ciega no cambia, porque ninguna de las 4 estaba en ella.",
+    "seccion_manual": "Funciones · Capas globales",
+    "evidencia": "Condición 27 del dictamen del juez del 13/12/2026; conteos recalculados por el juez el 14/12/2026"
   }
 ]

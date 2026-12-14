@@ -13,6 +13,7 @@ import { colorDeIndice } from './servicios/paletas'
 import type { Bbox, Escena, GrupoDia, IdCapa, ModoVista, NombreBanda } from './tipos'
 import { diaLocal } from './lib/fecha'
 import { fechasCompletas, pasadasUtiles } from './lib/cobertura'
+import { leyendaZonasPar as limpiarLeyendaZonasPar, notasZonasPar as armarNotasZonasPar } from './lib/zonasPar'
 import { COLECCION_ANTERIOR, NOTA_CRITERIO, NOTA_MES_APARTADO, NOTA_PROCESADO_ANTERIOR, ROTULO_LINEA_TIEMPO, mesesApartados } from './lib/lineaTiempo'
 import { rutaSvg } from './lib/proyeccion'
 import { useCifra } from './lib/useCifra'
@@ -1046,23 +1047,10 @@ export default function App() {
     verZonasPar && grupoReciente && capaCrecimiento
       ? { tipo: 'imagen', url: `${baseApertura}/crecimiento/${grupoReciente.imagen}`, limites: capaCrecimiento.limites, clave: 'crecimiento:reciente', borde: true }
       : null
-  // Sin contador (condicion 29): la leyenda y la nota van sin el numero de zonas.
-  const leyendaZonasPar = (grupoReciente?.leyenda ?? []).map((e) => ({
-    ...e,
-    etiqueta: e.etiqueta.replace(/\(\d+, /, '('),
-    contorno: e.etiqueta.includes('contorno'),
-  }))
+  // Sin contador ni kappa (condicion 29 y G3 del juez): la limpieza y su prueba viven en lib/zonasPar.ts.
+  const leyendaZonasPar = limpiarLeyendaZonasPar(grupoReciente?.leyenda ?? [])
   const notaCapa = verZonasPar ? (capaCrecimiento?.notas ?? []).find((n) => n.startsWith('Cambio reciente:')) : undefined
-  // El rotulo del juez va completo (dictamen del 30/10/2026, segunda adenda); lo demas, en renglones cortos (N-32).
-  const notasZonasPar = notaCapa
-    ? [
-        notaCapa.split(' Sin celdas con agua')[0].split(' Revisión a ojo')[0],
-        'Sin celdas con agua (MNDWI de 0 o más) en ninguna de las dos fechas.',
-        'Relleno: cambio confirmado en una revisión a ojo con Sentinel-2.',
-        'Contorno: dudosa, un cambio que Sentinel-2 a 10 m no resuelve.',
-        'Se muestran solo como mapa, sin superficie.',
-      ]
-    : []
+  const notasZonasPar = armarNotasZonasPar(notaCapa)
 
   // La misma serie al cambiar de fecha, otra al cambiar de area o de modulo: solo ahi hay barrido.
   const fuente: FuenteRaster =
