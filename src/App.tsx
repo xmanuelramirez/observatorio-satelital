@@ -1044,7 +1044,7 @@ export default function App() {
     lineaLarga && modo === 'color' && !!grupoReciente && !!capaCrecimiento && !!diaImagen && diaImagen.slice(0, 7) >= PAR_ANUAL_DESPUES.slice(0, 7)
   const zonasPar: FuenteRaster =
     verZonasPar && grupoReciente && capaCrecimiento
-      ? { tipo: 'imagen', url: `${baseApertura}/crecimiento/${grupoReciente.imagen}`, limites: capaCrecimiento.limites, clave: 'crecimiento:reciente' }
+      ? { tipo: 'imagen', url: `${baseApertura}/crecimiento/${grupoReciente.imagen}`, limites: capaCrecimiento.limites, clave: 'crecimiento:reciente', borde: true }
       : null
   // Sin contador (condicion 29): la leyenda y la nota van sin el numero de zonas.
   const leyendaZonasPar = (grupoReciente?.leyenda ?? []).map((e) => ({

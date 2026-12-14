@@ -23,6 +23,11 @@ export type FuenteRaster =
        * la nueva, para ver donde cambio (Carlos, 30/10/2026).
        */
       serie?: string
+      /**
+       * Contorno negro de 1 px alrededor de lo pintado, como el de los limites de CAUCE: el amarillo de las zonas
+       * candidatas no llega a 3:1 sobre techos claros (N-48).
+       */
+      borde?: boolean
     }
   | null
 
@@ -44,13 +49,13 @@ interface CapaMontada {
  * de verdad lo necesita: leer un COG completo (color verdadero) o un GeoTIFF
  * externo (InSAR), que no pasan por la rejilla de analisis.
  */
-function comoImagen(url: string, limites: [[number, number], [number, number]], opacidad: number): ImageOverlay {
+function comoImagen(url: string, limites: [[number, number], [number, number]], opacidad: number, borde = false): ImageOverlay {
   return imageOverlay(url, limites, {
     pane: 'overlayPane',
     opacity: opacidad,
     interactive: false,
     // Sin suavizado: cada celda de la rejilla se ve como lo que es.
-    className: 'capa-pixelada',
+    className: borde ? 'capa-pixelada capa-con-borde' : 'capa-pixelada',
   })
 }
 
@@ -95,7 +100,7 @@ export default function CapaAnalisis({ fuente, opacidad, onEstado }: Props) {
 
     const preparar = async (): Promise<CapaMontada> => {
       if (fuente.tipo === 'imagen') {
-        return { capa: comoImagen(fuente.url, fuente.limites, opacidad), urlPropia: null, serie: fuente.serie }
+        return { capa: comoImagen(fuente.url, fuente.limites, opacidad, fuente.borde), urlPropia: null, serie: fuente.serie }
       }
 
       if (fuente.tipo === 'pintado') {
