@@ -34,7 +34,7 @@ os.environ.setdefault("GDAL_CACHEMAX", "1024")
 RAIZ = Path(__file__).resolve().parent.parent
 CAPAS = RAIZ / "public" / "capas"
 URBANIZADO = RAIZ / "salidas" / "urbanizado-por-periodo" / "urbanizado_primer_anio_2017_2023.tif"
-CACHE = Path(os.environ.get("OBRA_MENSUAL_CACHE", r"C:\Users\xmanu\.cache\obra-mensual"))
+CACHE = Path(os.environ.get("OBRA_MENSUAL_CACHE", Path.home() / ".cache" / "obra-mensual"))
 CACHE.mkdir(parents=True, exist_ok=True)
 
 CRS = "EPSG:32614"
