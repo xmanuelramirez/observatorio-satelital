@@ -406,5 +406,13 @@
     "resumen": "El logo del encabezado mide ahora lo mismo que en las demás plataformas: 34 px de alto en computadora y 26 en celular. El nombre de la plataforma va a su lado, en un tono más suave. Al pulsar el logo o el nombre se regresa a la vista inicial.",
     "seccion_manual": "Identidad",
     "evidencia": "cc0296b; norma «Logo en el encabezado» de PANTALLA-DE-CARGA.md (Carlos, 04/12/2026)"
+  },
+  {
+    "fecha": "2026-12-19",
+    "tipo": "capacidad",
+    "titulo": "Zonas candidatas de cambio sobre la línea de tiempo en Color",
+    "resumen": "En la vista Color, la línea de tiempo mensual dibuja las zonas candidatas de cambio entre septiembre de 2025 y septiembre de 2026, desde el mes de septiembre de 2026 en adelante. El cambio confirmado va con relleno y la dudosa solo con contorno, como en la capa de zonas de crecimiento, y las dos llevan un borde negro fino para leerse sobre techos claros. Un plegable cerrado al abrir, «Qué son las zonas», explica cómo se obtuvieron. Van sin superficie ni conteo, y en esa vista ya no se ofrecen descargas CSV ni JSON.",
+    "seccion_manual": "Funciones · Color",
+    "evidencia": "e045da6; dictamen del juez del 13/12/2026 (condiciones 27 y 29); visto R10 de SEGURIDAD del 14/12/2026 sobre el patch 291f0f93"
   }
 ]
