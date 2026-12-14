@@ -17,6 +17,11 @@ interface Props {
   contraste: boolean
   /** CSV y JSON de la leyenda. En Color, sobre la linea de tiempo, no van: las zonas candidatas se muestran solo como mapa. */
   descargas?: boolean
+  /**
+   * Notas de una capa encima de la imagen, en su propio plegable cerrado de inicio: asi no alargan «Como se calculo»
+   * (N-15). Se abre uno a la vez.
+   */
+  notasAparte?: { rotulo: string; notas: string[] } | null
 }
 
 /** Nombre de archivo sin acentos ni espacios, con la fecha del dia. */
@@ -49,8 +54,10 @@ function descargar(nombre: string, contenido: string, tipo: string) {
 }
 
 /** La leyenda, el aviso y lo que se calculo, sobre el mapa. El aviso va a la vista, nunca plegado. */
-export default function LecturaResultado({ titulo, leyenda, extremos, sentido, grupos, aviso, notas, contraste, descargas = true }: Props) {
-  const [notasAbiertas, setNotasAbiertas] = useState(false)
+export default function LecturaResultado({ titulo, leyenda, extremos, sentido, grupos, aviso, notas, contraste, descargas = true, notasAparte = null }: Props) {
+  const [abierto, setAbierto] = useState<'calculo' | 'aparte' | null>(null)
+  const notasAbiertas = abierto === 'calculo'
+  const aparteAbierto = abierto === 'aparte' && !!notasAparte
   const base = nombreArchivo(titulo)
 
   const comoCsv = () => {
@@ -140,11 +147,24 @@ export default function LecturaResultado({ titulo, leyenda, extremos, sentido, g
           </div>
         )}
 
-        {(notas.length > 0 || (descargas && leyenda.length > 0)) && (
+        {aparteAbierto && notasAparte && (
+          <div className="lectura-notas lectura-notas-aparte" data-testid="notas-aparte">
+            {notasAparte.notas.map((nota) => (
+              <p key={nota}>{nota}</p>
+            ))}
+          </div>
+        )}
+
+        {(notas.length > 0 || !!notasAparte || (descargas && leyenda.length > 0)) && (
           <div className="lectura-pie">
             {notas.length > 0 && (
-              <button type="button" aria-expanded={notasAbiertas} onClick={() => setNotasAbiertas(!notasAbiertas)} data-testid="notas-calculo">
+              <button type="button" aria-expanded={notasAbiertas} onClick={() => setAbierto(notasAbiertas ? null : 'calculo')} data-testid="notas-calculo">
                 {notasAbiertas ? 'Ocultar cómo se calculó' : 'Cómo se calculó'}
+              </button>
+            )}
+            {notasAparte && (
+              <button type="button" aria-expanded={aparteAbierto} onClick={() => setAbierto(aparteAbierto ? null : 'aparte')} data-testid="notas-aparte-boton">
+                {aparteAbierto ? `Ocultar ${notasAparte.rotulo.toLowerCase()}` : notasAparte.rotulo}
               </button>
             )}
             {descargas && leyenda.length > 0 && (

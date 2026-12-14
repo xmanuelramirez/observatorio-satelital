@@ -1165,7 +1165,6 @@ export default function App() {
           ...(fechaVista?.fuente === COLECCION_ANTERIOR ? [NOTA_PROCESADO_ANTERIOR] : []),
           `Toda la línea de tiempo lleva la misma escala, para que un cambio de color sea de la imagen y no del estiramiento. Se muestra una imagen limpia por mes; un mes sin imagen no tuvo ninguna con 10 % de nubes o menos.`,
           NOTA_CRITERIO,
-          ...notasZonasPar,
         ]
       : (registro?.notas ?? []))
 
@@ -1359,6 +1358,7 @@ export default function App() {
               notas={notasEnMapa}
               contraste={lineaLarga}
               descargas={!(lineaLarga && modo === 'color')}
+              notasAparte={notasZonasPar.length > 0 ? { rotulo: 'Qué son las zonas', notas: notasZonasPar } : null}
             />
           </section>
 

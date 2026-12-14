@@ -601,6 +601,8 @@ body {
 .leyenda + .lectura-aviso { margin-top: 6px; }
 .lectura-notas { max-height: 30vh; margin-top: 8px; overflow-y: auto; font-size: 13px; color: #d6dde8; }
 .lectura-notas p { margin: 0 0 8px; }
+/* Las notas de una capa son pocas: caben sin scroll y sin tope de alto (N-15). */
+.lectura-notas.lectura-notas-aparte { max-height: none; overflow: visible; }
 .lectura-notas table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .lectura-notas caption { margin-bottom: 4px; text-align: left; }
 .lectura-notas th, .lectura-notas td { padding: 1px 16px 1px 0; font-weight: 400; text-align: right; }
