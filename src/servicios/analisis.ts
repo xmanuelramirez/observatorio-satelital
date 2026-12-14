@@ -47,6 +47,8 @@ export interface EntradaLeyenda {
   detalle?: string
   /** Se pinta a rayas, igual que en el mapa: un estado no va solo con color. */
   entramado?: boolean
+  /** Solo el borde, igual que en el mapa: las zonas dudosas van con contorno, sin relleno. */
+  contorno?: boolean
 }
 
 export interface ResultadoAnalisis {

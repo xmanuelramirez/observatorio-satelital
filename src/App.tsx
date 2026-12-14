@@ -1047,7 +1047,11 @@ export default function App() {
       ? { tipo: 'imagen', url: `${baseApertura}/crecimiento/${grupoReciente.imagen}`, limites: capaCrecimiento.limites, clave: 'crecimiento:reciente' }
       : null
   // Sin contador (condicion 29): la leyenda y la nota van sin el numero de zonas.
-  const leyendaZonasPar = (grupoReciente?.leyenda ?? []).map((e) => ({ ...e, etiqueta: e.etiqueta.replace(/\(\d+, /, '(') }))
+  const leyendaZonasPar = (grupoReciente?.leyenda ?? []).map((e) => ({
+    ...e,
+    etiqueta: e.etiqueta.replace(/\(\d+, /, '('),
+    contorno: e.etiqueta.includes('contorno'),
+  }))
   const notaCapa = verZonasPar ? (capaCrecimiento?.notas ?? []).find((n) => n.startsWith('Cambio reciente:')) : undefined
   // El rotulo del juez va completo (dictamen del 30/10/2026, segunda adenda); lo demas, en renglones cortos (N-32).
   const notasZonasPar = notaCapa
@@ -1354,6 +1358,7 @@ export default function App() {
               aviso={aviso}
               notas={notasEnMapa}
               contraste={lineaLarga}
+              descargas={!(lineaLarga && modo === 'color')}
             />
           </section>
 

@@ -15,6 +15,8 @@ interface Props {
   notas: string[]
   /** La tabla del contraste entre colecciones, en la linea de tiempo. */
   contraste: boolean
+  /** CSV y JSON de la leyenda. En Color, sobre la linea de tiempo, no van: las zonas candidatas se muestran solo como mapa. */
+  descargas?: boolean
 }
 
 /** Nombre de archivo sin acentos ni espacios, con la fecha del dia. */
@@ -47,7 +49,7 @@ function descargar(nombre: string, contenido: string, tipo: string) {
 }
 
 /** La leyenda, el aviso y lo que se calculo, sobre el mapa. El aviso va a la vista, nunca plegado. */
-export default function LecturaResultado({ titulo, leyenda, extremos, sentido, grupos, aviso, notas, contraste }: Props) {
+export default function LecturaResultado({ titulo, leyenda, extremos, sentido, grupos, aviso, notas, contraste, descargas = true }: Props) {
   const [notasAbiertas, setNotasAbiertas] = useState(false)
   const base = nombreArchivo(titulo)
 
@@ -90,11 +92,15 @@ export default function LecturaResultado({ titulo, leyenda, extremos, sentido, g
             {leyenda.map((entrada, i) => (
               <span key={entrada.etiqueta}>
                 <i
-                  style={{
-                    background: entrada.entramado
-                      ? `repeating-linear-gradient(135deg, ${entrada.color} 0 2px, transparent 2px 4px)`
-                      : entrada.color,
-                  }}
+                  style={
+                    entrada.contorno
+                      ? { background: 'transparent', boxShadow: `inset 0 0 0 2px ${entrada.color}` }
+                      : {
+                          background: entrada.entramado
+                            ? `repeating-linear-gradient(135deg, ${entrada.color} 0 2px, transparent 2px 4px)`
+                            : entrada.color,
+                        }
+                  }
                 />
                 {grupos ? `Grupo ${i + 1}` : entrada.etiqueta}
                 {entrada.detalle && <span className="tenue cifra"> {entrada.detalle.split(' (')[0].split(' - ')[0]}</span>}
@@ -134,14 +140,14 @@ export default function LecturaResultado({ titulo, leyenda, extremos, sentido, g
           </div>
         )}
 
-        {(notas.length > 0 || leyenda.length > 0) && (
+        {(notas.length > 0 || (descargas && leyenda.length > 0)) && (
           <div className="lectura-pie">
             {notas.length > 0 && (
               <button type="button" aria-expanded={notasAbiertas} onClick={() => setNotasAbiertas(!notasAbiertas)} data-testid="notas-calculo">
                 {notasAbiertas ? 'Ocultar cómo se calculó' : 'Cómo se calculó'}
               </button>
             )}
-            {leyenda.length > 0 && (
+            {descargas && leyenda.length > 0 && (
               <>
                 <button type="button" onClick={comoCsv} data-testid="descargar-csv">
                   CSV
